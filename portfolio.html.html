@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sourav Das | Seamless Design Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0f172a;
+      color:#f1f5f9;
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      background:rgba(15,23,42,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+      color:#38bdf8;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:
+      linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.9)),
+      url('https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=2070&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content{
+      max-width:700px;
+    }
+
+    .hero h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero h1 span{
+      color:#38bdf8;
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:1.8;
+      color:#cbd5e1;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 32px;
+      background:#38bdf8;
+      color:#0f172a;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 25px rgba(56,189,248,0.3);
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 0;
+    }
+
+    .section-title{
+      font-size:42px;
+      margin-bottom:50px;
+      text-align:center;
+      color:#38bdf8;
+    }
+
+    /* ABOUT */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-card{
+      background:#1e293b;
+      padding:40px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .about-card h3{
+      margin-bottom:20px;
+      font-size:28px;
+    }
+
+    .about-card p{
+      color:#cbd5e1;
+      line-height:1.9;
+    }
+
+    /* SKILLS */
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .skill-box{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .skill-box:hover{
+      transform:translateY(-8px);
+      border-color:#38bdf8;
+    }
+
+    .skill-box h4{
+      margin-bottom:15px;
+      color:#38bdf8;
+    }
+
+    .skill-box p{
+      color:#cbd5e1;
+      line-height:1.7;
+    }
+
+    /* EXPERIENCE */
+
+    .timeline{
+      position:relative;
+      max-width:900px;
+      margin:auto;
+    }
+
+    .timeline::before{
+      content:'';
+      position:absolute;
+      left:50%;
+      width:3px;
+      background:#38bdf8;
+      top:0;
+      bottom:0;
+      transform:translateX(-50%);
+    }
+
+    .timeline-item{
+      width:50%;
+      padding:25px 40px;
+      position:relative;
+    }
+
+    .timeline-item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .timeline-item:nth-child(even){
+      left:50%;
+    }
+
+    .timeline-content{
+      background:#1e293b;
+      padding:30px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .timeline-content h3{
+      color:#38bdf8;
+      margin-bottom:10px;
+    }
+
+    .timeline-content p{
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    /* BRANDS */
+
+    .brands{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:20px;
+    }
+
+    .brand-box{
+      background:#1e293b;
+      padding:25px;
+      text-align:center;
+      border-radius:15px;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .brand-box:hover{
+      background:#38bdf8;
+      color:#0f172a;
+      transform:scale(1.05);
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact p{
+      margin-bottom:15px;
+      color:#cbd5e1;
+      font-size:18px;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      border-top:1px solid rgba(255,255,255,0.06);
+      color:#94a3b8;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .about-grid{
+        grid-template-columns:1fr;
+      }
+
+      .timeline::before{
+        left:20px;
+      }
+
+      .timeline-item{
+        width:100%;
+        padding-left:60px;
+        padding-right:0;
+      }
+
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even){
+        left:0;
+        text-align:left;
+      }
+
+      .nav-links{
+        gap:15px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="container nav-content">
+
+      <div class="logo">Sourav Das</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#brands">Brands</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-content">
+
+      <h1>
+        Seamless <span>Design Engineer</span>
+      </h1>
+
+      <p>
+        Specialized in seamless garment development, product engineering,
+        and performance apparel innovation with experience developing
+        products for international fashion and sportswear brands.
+      </p>
+
+      <a href="#contact" class="btn">
+        Contact Me
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+
+      <div class="about-grid">
+
+        <div class="about-card">
+          <h3>Professional Profile</h3>
+
+          <p>
+            I am Sourav Das, currently working as a Design Engineer –
+            Seamless at Urmi Group (FTML). I specialize in seamless
+            garment development, technical product engineering,
+            performance apparel innovation, and seamless machine
+            technology.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>International Expertise</h3>
+
+          <p>
+            Recently completed advanced Santoni Polaris and seamless
+            machinery training in Italy, gaining hands-on expertise in
+            seamless programming, machine optimization, troubleshooting,
+            and innovative apparel development techniques.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <div class="container">
+
+      <h2 class="section-title">Technical Skills</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-box">
+          <h4>Seamless Development</h4>
+          <p>
+            Seamless garment engineering, technical fit analysis,
+            and innovative apparel construction.
+          </p>
+        </div>
+
+        <div class="skill-box">
+          <h4>Santoni Polaris</h4>
+          <p>
+            Advanced seamless programming, machine operation,
+            troubleshooting, and optimization techniques.
+          </p>
+        </div>
+
+        <div class="skill-box">
+          <h4>Product Development</h4>
+          <p>
+            Buyer-focused product creation from concept development
+            to final sample approval.
+          </p>
+        </div>
+
+        <div class="skill-box">
+          <h4>Fabric Engineering</h4>
+          <p>
+            Performance fabric understanding, knitting technology,
+            and quality evaluation processes.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EXPERIENCE -->
+
+  <section id="experience">
+
+    <div class="container">
+
+      <h2 class="section-title">Experience</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Design Engineer – Seamless</h3>
+            <p>
+              Urmi Group (FTML) | 2024 – Present
+              <br><br>
+              Leading seamless garment design and development
+              for international buyers and performance apparel brands.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Santoni Training – Italy</h3>
+            <p>
+              Advanced Polaris and seamless machinery training
+              focused on programming, machine optimization,
+              troubleshooting, and innovation.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>Intern – Textile Manufacturing</h3>
+            <p>
+              Fariha Knit Tex Ltd. | 2023
+              <br><br>
+              Worked with knitting, dyeing, finishing,
+              garment production, and quality processes.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BRANDS -->
+
+  <section id="brands">
+
+    <div class="container">
+
+      <h2 class="section-title">Brands Worked With</h2>
+
+      <div class="brands">
+
+        <div class="brand-box">Puma</div>
+        <div class="brand-box">Calvin Klein</div>
+        <div class="brand-box">Tommy Hilfiger</div>
+        <div class="brand-box">Primark</div>
+        <div class="brand-box">Benetton</div>
+        <div class="brand-box">Costco</div>
+        <div class="brand-box">M&S</div>
+        <div class="brand-box">AYBL</div>
+        <div class="brand-box">Bestseller</div>
+        <div class="brand-box">Next Sourcing</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container contact">
+
+      <h2 class="section-title">Contact</h2>
+
+      <p>Email: sourav7516@icloud.com</p>
+      <p>Phone: +8801708554337</p>
+      <p>Location: Gazipur, Bangladesh</p>
+
+      <br>
+
+      <a href="https://linkedin.com" class="btn">
+        LinkedIn Profile
+      </a>
+
+    </div>
+
+  </section>
+  <div class="contact-buttons">
+
+  <a href="https://linkedin.com/in/souravdas"
+     class="btn"
+     target="_blank">
+     LinkedIn Profile
+  </a>
+
+  <a href="https://wa.me/8801708554337"
+     class="btn"
+     target="_blank">
+     WhatsApp Me
+  </a>
+
+</div>
+</section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 Sourav Das | Seamless Design Engineer Portfolio
+  </footer>
+
+</body>
+</html>
